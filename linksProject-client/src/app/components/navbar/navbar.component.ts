@@ -118,4 +118,17 @@ onSearch() {
     this.isLoggedIn = true;
     this.closeModals();
   }
+
+  
+  showLogoPopup: boolean = false; // משתנה להצגת החלון הקופץ
+
+  // פונקציה ללחיצה על הלוגו
+  onLogoClick() {
+    this.showLogoPopup = true;
+
+    // החלון ייסגר אחרי 5 שניות
+    setTimeout(() => {
+      this.showLogoPopup = false;
+    }, 5000);
+  }
 }

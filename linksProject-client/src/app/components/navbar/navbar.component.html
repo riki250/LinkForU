@@ -1,41 +1,79 @@
 <nav class="navbar">
   <div class="logo">
-    <img src="assets/images/logo.png" alt="לוגו האתר" />
+    <img
+      src="assets/images/logo.png"
+      alt="לוגו האתר"
+      (click)="onLogoClick()"
+    />
+  </div>
+  <!-- שורה 1: כותרת -->
+  <div class="site-intro">
+    <h1 class="site-title">LinksForU</h1>
+    <p class="site-subtitle">אתר התיווכים הכי גדול בין לקוחות ועסקים</p>
   </div>
 
-  <input
-    type="text"
-    placeholder="חיפוש אתרים..."
-    [(ngModel)]="searchQuery"
-    (keyup.enter)="onSearch()"
-  />
-  <button (click)="onSearch()" title="חפש">
-    <i class="fas fa-search"></i>
-  </button>
+  <!-- שורה 2: תיבת חיפוש + שאר הדברים -->
+  <div class="nav-bottom-row">
+  
 
-  <button
-    class="accessibility-toggle"
-    (click)="toggleAccessibility()"
-    aria-label="מצב נגישות"
-    title="הפעל/בטל מצב נגישות"
-  >
-    <i class="fa fa-universal-access"></i>
-  </button>
+    <input
+      type="text"
+      placeholder="חיפוש אתרים..."
+      [(ngModel)]="searchQuery"
+      (keyup.enter)="onSearch()"
+    />
+    <button (click)="onSearch()" title="חפש">
+      <i class="fas fa-search"></i>
+    </button>
 
-<p>מצב האתר: {{ isAccessibilityMode | accessibilityStatus }}</p>
+    <button
+      class="accessibility-toggle"
+      (click)="toggleAccessibility()"
+      aria-label="מצב נגישות"
+      title="הפעל/בטל מצב נגישות"
+    >
+      <i class="fa fa-universal-access"></i>
+    </button>
 
-  <div *ngIf="!isLoggedIn" class="auth-buttons">
-    <button (click)="openLogin()">התחבר</button>
-    <button (click)="openRegister()">הצטרף</button>
-  </div>
+    <p>מצב האתר: {{ isAccessibilityMode | accessibilityStatus }}</p>
 
-  <div *ngIf="isLoggedIn" class="user-info" [appHighlight]="isAccessibilityMode">
-    שלום, {{ userName }}! 👋
+    <div *ngIf="!isLoggedIn" class="auth-buttons">
+      <button (click)="openLogin()">התחבר</button>
+      <button (click)="openRegister()">הצטרף</button>
+    </div>
 
-    <button (click)="logout()">יציאה</button>
+    <div
+      *ngIf="isLoggedIn"
+      class="user-info"
+      [appHighlight]="isAccessibilityMode"
+    >
+      שלום, {{ userName }}! 👋
+      <button (click)="logout()">יציאה</button>
+    </div>
+
+    <div class="popup" *ngIf="showLogoPopup">
+      רוצים להרוויח בגדול? !!! שתפו את החברים באתר ואולי תכנסו להגרלה על
+      1500 ש"ח לרכישה באתרים הנבחרים כאן אצלנו באתר !
+      <br />
+      <a
+        href="mailto:?subject=🎉 הצטרפו לחווית הקופונים הכי מגניבה!&body=🔥 היי חברים!  
+        מצאתי אתר מדליק שנותן הנחות וקופונים ברשתות הכי מוכרות.  
+        כל שבוע מבצעים חדשים והגרלות על פרסים מדהימים.  
+        זה המקום למצוא את כל ההטבות במקום אחד.  
+        אל תפספסו – כל הקודים והמבצעים מעודכנים בזמן אמת.  
+        הצטרפו עכשיו והזמינו חברים – כיף גדול ומוזמנים לכולם.  
+        🚀 לחצו כאן לבדוק בעצמכם: https://example.com  
+        שתפו גם את החברים שלכם – הם יאהבו את זה.  
+        ❤️ מקווה שתיהנו ותנצלו את כל ההטבות המגניבות."
+        target="_blank"
+      >
+        💌 בא לי לשלוח מייל ולהזמין חברים
+      </a>
+    </div>
   </div>
 </nav>
 
+<!-- רכיבי התחברות -->
 <app-login
   *ngIf="showLogin"
   (closed)="closeModals()"
@@ -49,17 +87,35 @@
   (switchToLoginClicked)="openLogin()"
 ></app-register>
 
-<!-- תוצאות החיפוש -->
-<div *ngIf="searchResults && searchResults.length > 0" class="results-container">  <h2>🔍 נמצאו {{ searchResults.length }} תוצאות:</h2>
+<!-- תוצאות חיפוש -->
+<div
+  *ngIf="searchResults && searchResults.length > 0"
+  class="results-container"
+>
+  <h2>🔍 נמצאו {{ searchResults.length }} תוצאות:</h2>
 
   <div class="cards-grid">
     <div class="card" *ngFor="let site of searchResults">
-      <img [src]="site.imageUrl || 'assets/images/default.png'" alt="תמונה של {{ site.name }}" />
+      <img
+        [src]="site.imageUrl || 'assets/images/default.png'"
+        alt="תמונה של {{ site.name }}"
+      />
       <h3>{{ site.name }}</h3>
-      <a [href]="site.link" target="_blank" rel="noopener noreferrer">🔗 מעבר לאתר</a>
+      <a [href]="site.link" target="_blank" rel="noopener noreferrer"
+        >🔗 מעבר לאתר</a
+      >
       <div *ngIf="site.coupon">🎁 קופון: {{ site.coupon }}</div>
     </div>
   </div>
 </div>
 
-
+<!-- באנר צד -->
+<div class="side-image">
+  <a
+    href="https://mail.google.com/mail/?view=cm&fs=1&to=noaherbert325@gmail.com&su=קבלת הצעת מחיר לפרסום&body=שלום, אשמח לקבל הצעת מחיר לפרסום העסק שלי כאן באתר."
+    target="_blank"
+    title="שלח מייל לפרסום העסק שלך"
+  >
+    <img src="assets/images/העסק+שלך+(2).gif" alt="באנר צד" />
+  </a>
+</div>

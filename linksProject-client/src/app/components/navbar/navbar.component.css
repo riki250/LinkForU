@@ -1,15 +1,88 @@
+.site-intro {
+  text-align: center;
+  margin-bottom: 12px;
+  animation: fadeSlideIn 1.8s ease-out both;
+}
+
+.nav-bottom-row {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+}
 .navbar {
   display: flex;
   align-items: center;
-  gap: 12px;
+  gap: 10px;
   background-color: #0055a5;
   color: white;
   padding: 12px;
+  border-radius: 16px;
+}
+.side-image {
+  position: absolute;
+  top: 274px;         /* מתחת לנאב בר */
+  left: 0;
+  width:240px;
+  height: calc(100vh - 83px);  /* שאר המסך */
+  z-index: 800;
+  overflow: hidden;
+}
+
+.side-image img {
+  width: 100%;
+  height: 90%;
+}
+/* כותרת */
+.site-intro {
+  text-align: center;
+  flex-grow: 1;
+  animation: fadeSlideIn 1.8s ease-out both;
+}
+
+.site-title {
+  font-family: 'Poppins', sans-serif;
+  font-size: 48px;
+  color: #ffcc00;
+  letter-spacing: 1px;
+  text-shadow: 0 0 12px rgba(255, 221, 0, 0.7);
+  margin: 0;
+}
+
+.site-subtitle {
+  font-family: 'Assistant', sans-serif;
+  font-size: 18px;
+  color: white;
+  opacity: 0.9;
+  margin-top: 6px;
+  animation: fadeInText 2.5s ease-in forwards;
+}
+
+/* אנימציות */
+@keyframes fadeSlideIn {
+  0% {
+    opacity: 0;
+    transform: translateY(-15px);
+  }
+  100% {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@keyframes fadeInText {
+  0% {
+    opacity: 0;
+  }
+  100% {
+    opacity: 1;
+  }
 }
 
 .navbar input[type='text'] {
   flex-grow: 1;
-  padding: 6px;
+  width: 300px;
+  padding:8px;
   border-radius: 4px;
   border: none;
   font-size: 1rem;
@@ -34,16 +107,16 @@ button {
 
 /* סגנון לוגו */
 .logo img {
-  width: 150px;
-  height: auto;
+  width: 40px;
+  height: 20px;
   display: block;
   filter: brightness(1.2) saturate(1.5);
 }
 
 /* כפתור מצב נגישות */
 .accessibility-toggle {
-  font-size: 1.4rem;
-  margin-right: 8px;
+  font-size: 2rem;
+  margin-right: 6px;
 }
 
 
@@ -115,4 +188,107 @@ button {
   background-color: #ff9f05;
   color: blue;
   font-size: 30px;
+}
+.popup {
+  position: fixed;
+  top: 20%;
+  left: 50%;
+  transform: translateX(-50%) scale(1);
+  background-color: #fffae6;
+  color: #333;
+  padding: 25px 40px;
+  border: 2px solid #ffcc00;
+  border-radius: 12px;
+  box-shadow: 0 6px 20px rgba(0,0,0,0.25);
+  font-size: 1.2rem;
+  text-align: center;
+  z-index: 1000;
+  opacity: 0;
+
+  /* סדר אנימציות חדש */
+  animation: fadeIn 0.5s forwards, breathe 2s 0.5s infinite alternate, fadeOut 0.5s 8s forwards;
+}
+
+/* כניסה חלקה */
+@keyframes fadeIn {
+  from {
+    opacity: 0;
+    transform: translate(-50%, -20px) scale(0.95);
+  }
+  to {
+    opacity: 1;
+    transform: translate(-50%, 0) scale(1);
+  }
+}
+
+/* נשימות קטנות, מהירות וטבעיות */
+@keyframes breathe {
+  0% { transform: translate(-50%, 0) scale(1); }
+  25% { transform: translate(-50%, 0) scale(1.01); }
+  50% { transform: translate(-50%, 0) scale(0.99); }
+  75% { transform: translate(-50%, 0) scale(1.01); }
+  100% { transform: translate(-50%, 0) scale(1); }
+}
+
+/* יציאה חלקה */
+@keyframes fadeOut {
+  from {
+    opacity: 1;
+    transform: translate(-50%, 0) scale(1);
+  }
+  to {
+    opacity: 0;
+    transform: translate(-50%, -20px) scale(0.95);
+  }
+}
+
+/* הלוגו לחיץ */
+.logo img {
+  width: 160px;
+  height: auto;
+  display: block;
+  filter: brightness(1.2) saturate(1.5);
+  cursor: pointer;
+  transition: transform 0.2s, filter 0.2s;
+}
+
+.logo img:hover {
+  transform: scale(1.1);
+  filter: brightness(1.4) saturate(1.7);
+}
+
+/* לינק CTA */
+.popup a {
+  display: inline-block;
+  margin-top: 15px;
+  padding: 10px 20px;
+  background-color: #ffb300;
+  color: #fff;
+  text-decoration: none;
+  font-weight: bold;
+  border-radius: 8px;
+  transition: background-color 0.2s, transform 0.2s;
+}
+
+.popup a:hover {
+  background-color: #ffa000;
+  transform: scale(1.05);
+}
+/* אפקט אור קל על כל האלמנטים הנוגעים */
+button,
+.card,
+.card a,
+.navbar input[type='text'],
+.logo img,
+.popup a {
+  transition: box-shadow 0.2s ease, filter 0.2s ease;
+}
+
+button:hover,
+.card:hover,
+.card a:hover,
+.navbar input[type='text']:hover,
+.logo img:hover,
+.popup a:hover {
+  filter: brightness(1.1) drop-shadow(0 0 27px rgba(255, 204, 1, 0.9));
 }

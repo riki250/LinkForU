@@ -1,153 +1,227 @@
+/* comment.component.css */
+
+/* קונטיינר כללי */
 .carousel-wrapper {
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  gap: 12px;
-  position: relative;
-  margin: 40px 0;
-}
-
-.arrow {
-  font-size: 2rem;
-  background: none;
-  border: none;
-  color: white;
-  cursor: pointer;
-  transition: transform 0.2s ease;
-}
-
-.arrow:hover {
-  transform: scale(1.2);
-}
-
-.carousel-card {
-  background-color: rgba(13, 71, 161, 0.9);
-  border: 2px solid gold;
-  border-radius: 20px;
-  padding: 20px;
-  color: white;
-  box-shadow: 0 4px 10px rgba(0,0,0,0.3);
-  text-align: center;
-  width: 80%;
-  max-width: 600px;
+  width: 100%;
+  max-width: 500px;
+  margin: 30px auto;
+  border-radius: 16px;
+  overflow: hidden;
+  border: 2px solid #0055a5;
+  background-image: url('/assets/images/WhatsApp-Background.jpg'); 
+  background-size: cover;       /* מתאים את התמונה לגודל הקונטיינר */
+  background-position: center;  /* מרכז את התמונה */
+  background-repeat: no-repeat;
+  box-shadow: 0 4px 16px rgba(0,0,0,0.25);
   font-family: 'Assistant', sans-serif;
-  transition: opacity 0.5s ease;
+  display: flex;
+  flex-direction: column;
+  position: relative;
+}
+
+/* טפט עדין */
+.carousel-wrapper::before {
+  content: '';
+  position: absolute;
+  top: 0; left: 0;
+  width: 100%; height: 100%;
+  background: url('/assets/images/subtle-pattern.png'); /* טפט שקוף עדין */
+  opacity: 0.05;
+  pointer-events: none;
+}
+
+/* כותרת עליונה */
+.carousel-header {
+  background-color: #0055a5;
+  color: white;
+  padding: 12px 16px;
+  font-weight: 700;
+  font-size: 1.1rem;
+  text-align: center;
+  position: relative;
+}
+
+/* כרטיס הודעה */
+.carousel-card {
+  background-color: #ffffff;
+  border-radius: 12px;
+  margin: 12px 16px;
+  padding: 12px 14px;
+  box-shadow: 0 2px 6px rgba(0,0,0,0.15);
+  position: relative;
+  transition: transform 0.2s ease, box-shadow 0.2s ease;
+}
+
+.carousel-card:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 4px 12px rgba(0,0,0,0.2);
 }
 
 .username {
-  font-size: 1.2rem;
-  font-weight: bold;
-  margin-bottom: 10px;
+  font-weight: 700;
+  color: #0055a5;
+  margin-bottom: 4px;
 }
 
 .comment-text {
   font-size: 1rem;
-  margin-bottom: 16px;
+  line-height: 1.5;
+  color: #333;
+  white-space: pre-wrap;
 }
 
-.like-button {
+/* חיצים */
+.arrow {
   background: none;
   border: none;
+  font-size: 1.8rem;
+  color: #0055a5;
   cursor: pointer;
-  font-size: 1.4rem;
-  color: white;
-  display: flex;
-  justify-content: center;
-  align-items: center;
-  gap: 8px;
+  margin: 5px;
   transition: transform 0.2s ease;
 }
 
+.arrow:hover {
+  transform: scale(1.3);
+}
+
+/* כפתור לייק */
+.like-button {
+  background: #ffcc00;
+  color: #0055a5;
+  border: none;
+  border-radius: 50px;
+  padding: 6px 16px;
+  font-size: 0.9rem;
+  cursor: pointer;
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  position: relative;
+  overflow: hidden;
+  transition: all 0.2s ease;
+}
+
 .like-button:hover {
-  transform: scale(1.1);
+  background: #ffd633;
 }
 
-.like-button .fas {
-  color: #ff4081;
-}
-
-.like-button .far {
-  color: white;
+/* הלב עצמו */
+.like-button i.fa-heart {
+  color: white; /* כברירת מחדל לבן */
   transition: color 0.3s ease;
 }
 
-.like-count {
-  font-size: 1rem;
+/* כאשר נלחץ - לב ורוד */
+.like-button.clicked i.fa-heart {
+  color: #ff69b4; /* ורוד */
 }
 
+/* אנימציית לבבות */
+.like-button .heart {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  width: 20px;
+  height: 20px;
+  background: #ff69b4;
+  clip-path: polygon(50% 0%, 61% 15%, 75% 15%, 85% 25%, 85% 40%, 75% 55%, 50% 80%, 25% 55%, 15% 40%, 15% 25%, 25% 15%, 39% 15%);
+  transform: translate(-50%, -50%) scale(0);
+  opacity: 0;
+  pointer-events: none;
+  animation: none;
+}
+
+.like-button.clicked .heart {
+  animation: pop-heart 0.6s forwards;
+}
+
+@keyframes pop-heart {
+  0% { transform: translate(-50%, -50%) scale(0); opacity: 1; }
+  50% { transform: translate(-50%, -150%) scale(1.5); opacity: 1; }
+  100% { transform: translate(-50%, -200%) scale(0); opacity: 0; }
+}
+
+/* כפתור הוסף תגובה */
 .add-comment-button {
-  margin-left: 20px;
-  padding: 10px 18px;
-  font-size: 1rem;
-  background-color: rgba(13, 71, 161, 0.9);
-  border: 2px solid gold;
-  border-radius: 20px;
+  background: #0055a5;
   color: white;
-  font-weight: bold;
+  border: none;
+  border-radius: 50px;
+  padding: 10px 18px;
+  margin: 12px auto;
   cursor: pointer;
-  transition: transform 0.3s ease, box-shadow 0.3s ease;
-  align-self: center;
+  font-weight: 600;
+  transition: background 0.3s ease;
+  display: block;
 }
 
 .add-comment-button:hover {
-  transform: scale(1.1);
-  box-shadow: 0 0 10px gold;
+  background: #003f7f;
 }
 
+/* מודאל */
 .modal-backdrop {
   position: fixed;
-  top: 0; left: 0;
-  width: 100%; height: 100%;
-  background: rgba(0,0,0,0.5);
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  background: rgba(0,0,0,0.4);
   display: flex;
-  justify-content: center;
   align-items: center;
-  z-index: 9999;
+  justify-content: center;
+  z-index: 1000;
 }
 
 .modal-content {
-  background-color: white;
-  border-radius: 12px;
+  background-color: #fff;
+  border-radius: 16px;
   padding: 20px;
-  max-width: 400px;
   width: 90%;
-  box-shadow: 0 0 10px rgba(0,0,0,0.3);
-  font-family: 'Assistant', sans-serif;
-  color: #333;
-  text-align: center;
+  max-width: 400px;
+  box-shadow: 0 4px 20px rgba(0,0,0,0.3);
 }
 
 .modal-content textarea {
   width: 100%;
-  height: 100px;
   padding: 10px;
   font-size: 1rem;
-  border-radius: 8px;
-  border: 1px solid #ccc;
+  border-radius: 12px;
+  border: 1.5px solid #0055a5;
   resize: vertical;
-  margin-bottom: 12px;
+}
+
+.modal-actions {
+  display: flex;
+  justify-content: flex-end;
+  gap: 10px;
+  margin-top: 12px;
 }
 
 .modal-actions button {
-  margin: 0 10px 0 0;
-  padding: 8px 16px;
   border: none;
-  border-radius: 20px;
+  border-radius: 50px;
+  padding: 8px 16px;
   cursor: pointer;
   font-weight: 600;
-  background-color: rgba(13, 71, 161, 0.9);
-  border: 2px solid gold;
+  transition: all 0.2s ease;
+}
+
+.modal-actions button:first-child {
+  background: #0055a5;
   color: white;
-  transition: background-color 0.3s ease;
 }
 
-.modal-actions button:hover {
-  background-color: gold;
-  color: rgba(13, 71, 161, 0.9);
+.modal-actions button:first-child:hover {
+  background: #003f7f;
 }
 
-.error-message {
-  color: #f44336;
-  font-weight: 600;
-  margin-top: 10px;
+.modal-actions button:last-child {
+  background: #e0e0e0;
+  color: #333;
+}
+
+.modal-actions button:last-child:hover {
+  background: #b0b0b0;
 }

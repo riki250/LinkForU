@@ -4,13 +4,13 @@ import { CategoryService } from '../../core/services/category.service';
 import { WebService } from '../../core/services/web.service';
 import { CommonModule } from '@angular/common';
 import { Web } from '../../core/models/web.model';
-import { Router } from '@angular/router';
+import { Router, RouterModule } from '@angular/router';
 
 
 @Component({
   selector: 'app-home-page',
   standalone: true,
-  imports: [CommonModule],
+  imports: [CommonModule,RouterModule],
   templateUrl: './home-page.component.html',
   styleUrls: ['./home-page.component.css']
 })

@@ -4,7 +4,6 @@ import { CommonModule } from '@angular/common';
 import { FormsModule } from '@angular/forms';
 import { Recommend } from '../../core/models/recommend.model';
 
-
 @Component({
   selector: 'app-comment',
   standalone: true,
@@ -20,24 +19,20 @@ export class CommentComponent implements OnInit, OnDestroy {
 
   currentUserId: number | null = null;
 
-  // להוספת תגובה חדשה
   newName = '';
   newDescription = '';
   showAddModal = false;
 
-  // לעריכה
   editMode = false;
   editText = '';
   editIndex: number | null = null;
 
-  // הודעות שגיאה
   errorMessage = '';
 
   constructor(private http: HttpClient) {}
 
   ngOnInit(): void {
     this.currentUserId = this.getCurrentUserId();
-    console.log('CurrentUserId:', this.currentUserId);
 
     this.http.get<Recommend[]>('https://localhost:7091/api/Recommend')
       .subscribe(data => {
@@ -49,7 +44,6 @@ export class CommentComponent implements OnInit, OnDestroy {
   getCurrentUserId(): number | null {
     const token = localStorage.getItem('token');
     if (!token) return null;
-  
     try {
       const payload = JSON.parse(atob(token.split('.')[1]));
       const userIdString = payload['http://schemas.xmlsoap.org/ws/2005/05/identity/claims/nameidentifier'];
@@ -58,6 +52,7 @@ export class CommentComponent implements OnInit, OnDestroy {
       return null;
     }
   }
+
   startCarousel() {
     this.intervalId = setInterval(() => {
       this.currentIndex = (this.currentIndex + 1) % this.recommends.length;
@@ -65,11 +60,6 @@ export class CommentComponent implements OnInit, OnDestroy {
   }
 
   like(rec: Recommend) {
-    // if (!this.currentUserId) {
-    //   this.errorMessage = 'עליך להתחבר כדי להוסיף לייק לתגובה';
-    //   return;
-    // }
-
     const url = `https://localhost:7091/api/Recommend/${rec.id}/${this.likedIds.includes(rec.id) ? 'unlike' : 'like'}`;
     this.http.post(url, {}).subscribe(() => {
       if (this.likedIds.includes(rec.id)) {
@@ -84,7 +74,12 @@ export class CommentComponent implements OnInit, OnDestroy {
       this.errorMessage = 'אירעה שגיאה בניסיון להוסיף לייק לתגובה';
     });
   }
-
+  animateHeart(event: any) {
+    const btn = event.currentTarget;
+    btn.classList.remove('clicked'); // אתחול האנימציה
+    void btn.offsetWidth; // force reflow
+    btn.classList.add('clicked'); // הוספת class שמפעיל את האנימציה
+  }
   openAddModal() {
     if (!this.currentUserId) {
       this.errorMessage = 'עליך להתחבר קודם כדי להוסיף תגובה.';

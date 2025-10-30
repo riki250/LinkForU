@@ -1,48 +1,67 @@
 .categories-grid {
   display: grid;
-  grid-template-columns: repeat(auto-fill, minmax(160px, 1fr));
-  gap: 24px;
+  grid-template-columns: repeat(3, 1fr); /* 3 עמודות */
+  gap: 16px; /* רווח בין הכרטיסים */
   padding: 24px;
+  margin-left: 210px;  /* הזזה ימינה לפי התמונה */
   font-family: 'Assistant', sans-serif;
   direction: rtl;
 }
 
+@media (max-width: 900px) {
+  .categories-grid {
+    grid-template-columns: repeat(2, 1fr); /* 2 עמודות במסכים קטנים */
+    margin-left: 0;
+  }
+}
+
+@media (max-width: 600px) {
+  .categories-grid {
+    grid-template-columns: 1fr; /* עמודה אחת במובייל */
+  }
+}
+
 .category-card {
-  background: rgba(13, 71, 161, 0.9);
-  border: 2px solid gold;
-  border-radius: 20px;
-  padding: 20px;
+  background: rgba(13, 71, 161, 0.9); /* כחול בסיסי */
+  border: 3px solid gold; /* גבול צהוב בולט */
+  padding: 18px;
   color: white;
   text-align: center;
   cursor: default;
-  box-shadow: 0 4px 15px rgba(0, 0, 0, 0.2);
-  transition: transform 0.3s ease, box-shadow 0.3s ease;
+  box-shadow: 0 3px 10px rgba(0, 0, 0, 0.2);
+  transition: transform 0.3s ease, box-shadow 0.3s ease, background 0.5s ease;
+  height: 180px; /* קטן יותר */
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  border-radius: 100px;
 }
 
 .category-card:hover {
-  transform: translateY(-6px);
+  transform: translateY(-10px); /* הרמה ב-hover */
   box-shadow: 0 6px 20px rgba(0, 0, 0, 0.3);
+  background: linear-gradient(to bottom, gold 0%, rgba(13, 71, 161, 0.9) 100%);
 }
 
 .icon {
-  font-size: 2.4rem;
-  margin-bottom: 12px;
+  font-size: 2rem;
+  margin-bottom: 10px;
 }
 
 .name {
-  font-size: 1.2rem;
+  font-size: 1.1rem;
   font-weight: 700;
-  margin-bottom: 8px;
+  margin-bottom: 6px;
 }
 
 .webs-list {
   list-style-type: none;
   padding-left: 0;
-  margin-top: 10px;
+  margin-top: 8px;
 }
 
 .webs-list li {
-  margin: 4px 0;
+  margin: 3px 0;
 }
 
 .web-link {
@@ -55,4 +74,29 @@
 .web-link:hover {
   color: #ffe082;
   text-decoration: none;
+}
+.full-list-link {
+  margin-top: 8px;
+  align-items: center;
+  font-weight: 700;
+  color: #ffd700; /* צבע זהוב בולט */
+  text-decoration: none;
+  transition: transform 0.3s ease, color 0.3s ease;
+  font-size: 1rem;
+  justify-content: center;
+}
+
+.full-list-link::after {
+  margin-left: 6px;
+  font-size: 1.1rem;
+  transition: transform 0.3s ease;
+}
+
+.full-list-link:hover {
+  color: #ffe082; /* שינוי צבע בהובר */
+  transform: translateY(-3px); /* ריחוף קל מעל האותיות */
+}
+
+.full-list-link:hover::after {
+  transform: translateX(4px); /* החץ זז ימינה קלות בהובר */
 }

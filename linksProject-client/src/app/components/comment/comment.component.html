@@ -1,29 +1,26 @@
+<!-- comment.component.html -->
 <div *ngIf="recommends.length" class="carousel-wrapper">
-  <button class="arrow left" (click)="prev()" style="color: blue;font-size: larger;border-style: groove;">←</button>
+  <div class="carousel-header">תגובות משתמשים</div>
+
+  <div style="display:flex; justify-content:space-between; width:100%; padding: 0 8px;">
+    <button class="arrow" (click)="prev()">&#8592;</button>
+    <button class="arrow" (click)="next()">&#8594;</button>
+  </div>
 
   <div class="carousel-card">
     <h3 class="username">{{ recommends[currentIndex].name }}</h3>
     <p class="comment-text">{{ recommends[currentIndex].description }}</p>
 
-    <button class="like-button" (click)="like(recommends[currentIndex])">
-      <i
-        class="fa-heart"
-        [ngClass]="{
-          'fas filled': likedIds.includes(recommends[currentIndex].id),
-          'far': !likedIds.includes(recommends[currentIndex].id)
-        }"
-      ></i>
-      <span class="like-count">{{ recommends[currentIndex].likesCount }}</span>
+    <button class="like-button" (click)="like(recommends[currentIndex]); animateHeart($event)">
+      <i class="fa-heart" [ngClass]="{'fas filled': likedIds.includes(recommends[currentIndex].id), 'far': !likedIds.includes(recommends[currentIndex].id)}"></i>
+      <span>{{ recommends[currentIndex].likesCount }}</span>
+      <span class="heart"></span>
     </button>
   </div>
 
-  <button class="arrow right" (click)="next()" style="color: blue;font-size: larger;border-style: groove">→</button>
-
-  <!-- כפתור הוספת תגובה -->
   <button class="add-comment-button" (click)="openAddModal()">הוסף תגובה</button>
 </div>
 
-<!-- מודאל להוספת תגובה -->
 <div class="modal-backdrop" *ngIf="showAddModal" (click)="closeAddModal()">
   <div class="modal-content" (click)="$event.stopPropagation()">
     <h3>הוסף תגובה חדשה</h3>
@@ -35,6 +32,3 @@
     <p class="error-message" *ngIf="errorMessage">{{ errorMessage }}</p>
   </div>
 </div>
-
-<!-- הודעת שגיאה כללית -->
-<p class="error-message" *ngIf="errorMessage && !showAddModal">{{ errorMessage }}</p>
